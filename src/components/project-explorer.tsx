@@ -11,5 +11,5 @@ export function FloorPlans({ plans, brochure }: { plans: ProjectDetail["plans"];
 
 export function ProjectGallery({ gallery }: Pick<ProjectDetail,"gallery">) {
   const [index,setIndex]=useState(0);
-  return <div className="project-gallery"><figure><Image src={gallery[index].image} alt={gallery[index].caption} width={1600} height={1100} sizes="90vw" /><figcaption>{gallery[index].caption}</figcaption></figure>{gallery.length>1&&<div className="gallery-options" aria-label="Choose project image">{gallery.map((item,i)=><button key={item.image} aria-pressed={index===i} className={index===i?"selected":""} onClick={()=>setIndex(i)}><Image src={item.image} alt={item.caption} width={120} height={80} /></button>)}</div>}</div>;
+  return <div className="project-gallery"><figure><Image src={gallery[index].image} alt={gallery[index].caption} width={1600} height={1100} sizes="90vw" />{gallery[index].showCaption !== false && <figcaption>{gallery[index].caption}</figcaption>}</figure>{gallery.length>1&&<div className="gallery-options" aria-label="Choose project image">{gallery.map((item,i)=><button key={item.image} aria-pressed={index===i} className={index===i?"selected":""} onClick={()=>setIndex(i)}><Image src={item.image} alt={item.caption} width={120} height={80} /></button>)}</div>}</div>;
 }
