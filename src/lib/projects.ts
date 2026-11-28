@@ -1,6 +1,8 @@
+export const enquiryInterests = ["Villa", "2 BHK Apartment", "3 BHK Apartment", "Commercial Building"] as const;
+
 export const projects = [
-  { slug: "subas-vatika", name: "Subas Vatika", location: "Berhampur", type: "Villas", image: "/projects/vatika/duplex-enhanced.png", description: "Villas, 2 & 3 BHK apartments, hospitality and everyday conveniences in one community.", status: "Villas & apartments", sample: false },
-  { slug: "subas-classic", name: "Subas Classic", location: "Chandrasekharpur, Bhubaneswar", type: "Apartments", image: "/projects/classic/exterior-wide.png", description: "Two-bedroom apartments. Completed, with possession completed.", status: "Possession completed", sample: false },
+  { slug: "subas-vatika", name: "Subas Vatika", location: "Berhampur", type: "Villas", categories: ["Villa", "Apartment", "Commercial Building"], image: "/projects/vatika/duplex-enhanced.png", description: "Villas, 2 & 3 BHK apartments and a road-facing commercial building in one community.", status: "Villas · Apartments · Commercial", sample: false },
+  { slug: "subas-classic", name: "Subas Classic", location: "Chandrasekharpur, Bhubaneswar", type: "Apartments", categories: ["Apartment"], image: "/projects/classic/exterior-wide.png", description: "Two-bedroom apartments. Completed, with possession completed.", status: "Possession completed", sample: false },
 ];
 
 export type ProjectDetail = {
@@ -18,9 +20,9 @@ export type ProjectDetail = {
 export const projectDetails: Record<string, ProjectDetail> = {
   "subas-vatika": {
     slug: "subas-vatika", name: "Subas Vatika", location: "Haridakhandi Chaka, Berhampur", subtitle: "A new way to live in Berhampur.",
-    intro: "Subas Vatika brings together villas and 2 & 3 BHK apartments across several blocks at Haridakhandi Chaka, Berhampur. With a fully functional hotel, restaurants, grocery shops, a supermarket, a park and play area, and 60-foot internal roads, the development is designed to raise the standard of everyday living.",
+    intro: "Subas Vatika brings together villas, 2 & 3 BHK apartments and a four-floor commercial building facing the main road at Haridakhandi Chaka, Berhampur. With a fully functional hotel, restaurants, grocery shops, a supermarket, a park and play area, and 60-foot internal roads, the development is designed to raise the standard of everyday living.",
     image: "/projects/vatika/duplex-enhanced.png", status: "Homes, hospitality & retail",
-    facts: [{label:"Homes",value:"Villas"},{label:"Apartments",value:"2 & 3 BHK"},{label:"Internal roads",value:"60 ft"},{label:"Location",value:"Berhampur"}],
+    facts: [{label:"Homes",value:"Villas"},{label:"Apartments",value:"2 & 3 BHK"},{label:"Commercial",value:"4 floors"},{label:"Location",value:"Berhampur"}],
     features: [{title:"A complete neighbourhood.",text:"Villas and 2 & 3 BHK apartments across several blocks offer different ways to make this community home."},{title:"Everyday needs, close to home.",text:"A hotel, restaurants, grocery shops and a supermarket bring hospitality and daily conveniences into the development."},{title:"Room to move and unwind.",text:"60-foot internal roads, a park and a play area create space for everyday journeys and time outdoors."},{title:"Space to come together.",text:"Drawing and dining areas on the ground floor bring daily life together, with a kitchen and bedroom on the same level."},{title:"A little room for yourself.",text:"The first-floor layout includes two bedrooms, a lobby, study, puja space and balcony."},{title:"Open up to the outdoors.",text:"The second-floor plan combines a bedroom and bathroom with an open terrace. A covered portico sits at the entrance."}],
     amenities: ["60-foot internal roads", "Park and play area", "Fully functional hotel", "Restaurants, grocery shops and supermarket", "24-hour water supply", "Reserved resident parking", "Intercom facility", "24-hour security and CCTV", "Power backup for common areas, pumps, lifts, flats and villas", "Community park and children’s play area", "Earthquake-resistant RCC structure"],
     plans: [

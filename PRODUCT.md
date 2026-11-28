@@ -74,3 +74,8 @@ User confirmed six supplied exterior renders depict the Subas Vatika 2 & 3 BHK a
 SUBASH 30x48.pdf supplied for Vatika: single-page promotional poster with indicative aerial site illustration and villa views. Poster says 30-foot internal road; retain later user-confirmed 60-foot specification in site copy, and do not present the aerial as a final approved dimensioned plan.
 
 User-confirmed architect profile: Sonam Sahu, Principal Architect of SUBAS Infra; specializes in urban architecture and interior design; CEPT Ahmedabad alumna with international exposure in Europe, particularly Germany. No specific overseas degree, employer or project credits were supplied.
+
+
+## Subas Vatika building categories — 28 November 2026
+
+User requested three distinct categories: Villa, Apartment and Commercial Building. Group villa exteriors, three-level floor plans and brochure specifications inside Villa. Group all six apartment exterior views and separate 2 BHK / 3 BHK enquiry options inside Apartment. No confirmed Vatika apartment plans or areas have been supplied; request these rather than reusing villa or Classic layouts. Commercial Building is the road-facing four-floor building followed by two residential blocks on the right in the indicative aerial. No commercial floor plans or unit areas have been supplied. Shared community amenities and location stay at project level. Homepage categories, project navigation, search descriptions and enquiry emails reflect the categories; building interest is optional and selected by category enquiry links.

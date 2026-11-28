@@ -1,11 +1,12 @@
 "use client";
 
+import { VatikaCategoryLinks } from "./vatika-offerings";
 import BusinessContact, { SocialContactLinks } from "./business-contact";
 import Image from "next/image";
 import { useState, useEffect, useRef, type FormEvent } from "react";
 
 import Link from "next/link";
-import { projects, projectDetails } from "@/lib/projects";
+import { projects, projectDetails, enquiryInterests } from "@/lib/projects";
 
 function Arrow({ down = false }: { down?: boolean }) {
   return <svg className={down ? "arrow down" : "arrow"} width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
@@ -20,10 +21,17 @@ export default function Homepage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState("All projects");
   const [selectedProject, setSelectedProject] = useState("");
+  const [interest, setInterest] = useState("");
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("interest");
+    if (enquiryInterests.some(item => item === requested)) {
+      setSelectedProject("Subas Vatika"); setInterest(requested!);
+    }
+  }, []);
   const [preview, setPreview] = useState(false);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState("");
-  const visibleProjects = projects.filter(p => filter === "All projects" || p.type === filter || (p.slug === "subas-vatika" && filter === "Apartments"));
+  const visibleProjects = projects.filter(p => filter === "All projects" || p.categories.includes(filter));
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -41,12 +49,13 @@ export default function Homepage() {
 
   const enquiryForm = (<form onSubmit={submit} onChange={() => setPreview(false)}>
           <div className="enquiry-fields"><label>Your name<input name="name" autoComplete="name" required placeholder="Full name" maxLength={100} /></label><label>Phone number<input name="phone" type="tel" autoComplete="tel" inputMode="tel" required placeholder="e.g. +91 98765 43210" pattern="[+]?[0-9][0-9 ]{6,23}" title="Enter your phone number using digits and spaces, with an optional + country code." minLength={7} maxLength={25} /></label><label>Email address <span className="optional">(optional)</span><input name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} /></label></div>
-          <label>Project<select name="project" required value={selectedProject} onChange={event => setSelectedProject(event.target.value)}><option value="" disabled>Select a project</option>{projects.map(project => <option key={project.name}>{project.name}</option>)}<option>Help me choose</option></select></label>
+          <label>Project<select name="project" required value={selectedProject} onChange={event => { setSelectedProject(event.target.value); setInterest(""); }}><option value="" disabled>Select a project</option>{projects.map(project => <option key={project.name}>{project.name}</option>)}<option>Help me choose</option></select></label>
+          {selectedProject === "Subas Vatika" && <label>Building interest <span className="optional">(optional)</span><select name="interest" value={interest} onChange={event => setInterest(event.target.value)}><option value="">Help me choose</option>{enquiryInterests.map(item => <option key={item}>{item}</option>)}</select></label>}
           <label>Your message <span className="optional">(optional)</span><textarea name="message" rows={3} placeholder="What would you like to know?" maxLength={2000} /></label>
           <div hidden aria-hidden="true"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
           <button className="button" type="submit" disabled={sending}>{sending ? "Sending…" : "Send enquiry & get brochures"} <Arrow /></button>
           {sendError && <p role="alert">{sendError}</p>}
-          {preview && <div className="brochure-access"><p role="status">Thank you. Your enquiry has been sent to our team. Your brochures are ready below.</p><div className="brochure-downloads">{projects.filter(project => selectedProject === "Help me choose" || project.name === selectedProject).map(project => <a className="text-link" key={project.slug} href={projectDetails[project.slug].brochure} download>Download {project.name} brochure <Arrow /></a>)}</div></div>}
+          {preview && <div className="brochure-access"><p role="status">Thank you. Your enquiry has been sent to our team. Your brochures are ready below.</p><div className="brochure-downloads">{projects.filter(project => selectedProject === "Help me choose" || project.name === selectedProject).map(project => <a className="text-link" key={project.slug} href={projectDetails[project.slug].brochure} download>Download {project.name}{project.slug === "subas-vatika" ? " villa" : ""} brochure <Arrow /></a>)}</div></div>}
           <p className="form-note">By submitting, you agree that SUBAS Infra may contact you about your enquiry. Your details are sent securely to our team by email.</p>
         </form>);
 
@@ -74,7 +83,7 @@ export default function Homepage() {
           <h1 id="hero-title">Subas Vatika.</h1>
           <p className="hero-tagline">A new way to live in Berhampur.</p>
           <p className="location">Haridakhandi Chaka, Berhampur</p>
-          <div className="hero-actions"><Link className="button" href="/projects/subas-vatika">Explore Subas Vatika</Link><a className="text-link" href="#enquire">Enquire now <Arrow /></a></div>
+          <VatikaCategoryLinks /><div className="hero-actions"><Link className="button" href="/projects/subas-vatika">Explore Subas Vatika</Link><a className="text-link" href="#enquire">Enquire now <Arrow /></a></div>
         </div>
         <figure className="hero-image"><Image src="/projects/vatika/duplex-enhanced.png" alt="Subas Vatika villa architectural illustration from the brochure" fill priority sizes="100vw" /><figcaption>Villa Illustration</figcaption></figure>
         <div className="hero-foot"><span>A new perspective on home.</span><a href="#projects" aria-label="Scroll to our projects"><Arrow down /></a></div>
@@ -82,11 +91,12 @@ export default function Homepage() {
 
       <section id="projects" className="projects-section section-pad" aria-labelledby="projects-title">
         <div className="section-heading"><h2 id="projects-title">Find your place.</h2><p>A space for every new beginning.</p></div>
-        <div className="project-toolbar"><div className="filters" aria-label="Filter projects">{["All projects", "Villas", "Apartments"].map(item => <button key={item} className={filter === item ? "active" : ""} aria-pressed={filter === item} onClick={() => { setFilter(item); }}>{item}</button>)}</div><span className="project-count" aria-live="polite">{visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}</span></div>
+        <div className="project-toolbar"><div className="filters" aria-label="Filter projects">{["All projects", "Villa", "Apartment", "Commercial Building"].map(item => <button key={item} className={filter === item ? "active" : ""} aria-pressed={filter === item} onClick={() => { setFilter(item); }}>{item}</button>)}</div><span className="project-count" aria-live="polite">{visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}</span></div>
         <div className="project-grid">{visibleProjects.map(project => <article className={`project ${project.slug}`} key={project.name}>
-          <figure className="project-image"><Image src={project.image} alt={`${project.name} architectural illustration`} fill sizes="(max-width: 650px) 90vw, (max-width: 1000px) 45vw, 30vw" /><figcaption>{project.status}</figcaption></figure>
+          <figure className="project-image"><Image src={project.slug === "subas-vatika" && filter === "Apartment" ? "/projects/vatika/apartments-evening-angle.jpg" : project.slug === "subas-vatika" && filter === "Commercial Building" ? "/projects/vatika/site-overview-commercial.png" : project.image} alt={`${project.name}${filter !== "All projects" ? ` · ${filter}` : ""} architectural illustration`} fill sizes="(max-width: 650px) 90vw, (max-width: 1000px) 45vw, 30vw" /><figcaption>{project.status}</figcaption></figure>
           <div className="project-info"><p className="project-location">{project.location}{project.sample ? ` · ${project.type}` : ""}</p><h3>{project.name}</h3><p className="project-description">{project.description}</p>
-            <Link className="text-link" href={`/projects/${project.slug}`}>Explore project <Arrow /></Link>
+            {project.slug === "subas-vatika" && <VatikaCategoryLinks />}
+            <Link className="text-link" href={`/projects/${project.slug}${project.slug === "subas-vatika" && filter !== "All projects" ? `#${filter === "Commercial Building" ? "commercial" : filter.toLowerCase()}` : ""}`}>Explore project <Arrow /></Link>
           </div>
         </article>)}</div>
         
@@ -97,7 +107,7 @@ export default function Homepage() {
         <figure className="life-image"><Image src="/images/interior.webp" alt="Illustrative sunlit living room with natural materials and a balcony" fill sizes="100vw" /><figcaption>Representative interior</figcaption></figure>
       </section>
 
-      <section id="about" className="about-section section-pad" aria-labelledby="about-title"><h2 id="about-title">Real spaces.<br /><span>New possibilities.</span></h2><div><p className="about-intro">We are SUBAS Infra.</p><p>SUBAS Infra is a real estate company in Odisha. Explore Subas Vatika in Berhampur, with villas and 2 &amp; 3 BHK apartments, and Subas Classic in Chandrasekharpur, Bhubaneswar, where construction and possession are completed.</p><a className="text-link" href="#enquire">Let’s start a conversation <Arrow /></a></div></section>
+      <section id="about" className="about-section section-pad" aria-labelledby="about-title"><h2 id="about-title">Real spaces.<br /><span>New possibilities.</span></h2><div><p className="about-intro">We are SUBAS Infra.</p><p>SUBAS Infra is a real estate company in Odisha. Explore Subas Vatika in Berhampur, with villas, 2 &amp; 3 BHK apartments and a commercial building, and Subas Classic in Chandrasekharpur, Bhubaneswar, where construction and possession are completed.</p><a className="text-link" href="#enquire">Let’s start a conversation <Arrow /></a></div></section>
 
       <section className="founder-section section-pad" aria-labelledby="founder-title">
         <div><h2 id="founder-title">Meet our founder.</h2><p className="founder-name">Purnima Sahu</p><p className="founder-role">Founder · SUBAS Infra</p></div>

@@ -1,9 +1,9 @@
 export const siteUrl = 'https://www.subasinfra.com';
-export const brandDescription = 'Explore Subas Infra projects in Odisha: Subas Vatika villas and 2 & 3 BHK apartments in Berhampur, and completed Subas Classic in Bhubaneswar.';
+export const brandDescription = 'Explore Subas Infra projects in Odisha: Subas Vatika villas, 2 & 3 BHK apartments and commercial space in Berhampur, and completed Subas Classic in Bhubaneswar.';
 export const projectSeo: Record<string, { title: string; description: string }> = {
   'subas-vatika': {
-    title: 'Subas Vatika, Berhampur | Villas & Apartments',
-    description: 'Explore Subas Vatika at Haridakhandi Chaka, Berhampur: villas and 2 & 3 BHK apartments. View villa floor plans, project details and brochures.',
+    title: 'Subas Vatika, Berhampur | Villas, Apartments & Commercial',
+    description: 'Explore Subas Vatika at Haridakhandi Chaka, Berhampur: villas, 2 & 3 BHK apartments and a four-floor commercial building. View villa floor plans, project details and brochures.',
   },
   'subas-classic': {
     title: 'Subas Classic, Bhubaneswar | Completed Apartments',
