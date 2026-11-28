@@ -76,7 +76,7 @@ export default function Homepage() {
           <p className="location">Haridakhandi Chaka, Berhampur</p>
           <div className="hero-actions"><Link className="button" href="/projects/subas-vatika">Explore Subas Vatika</Link><a className="text-link" href="#enquire">Enquire now <Arrow /></a></div>
         </div>
-        <figure className="hero-image"><Image src="/projects/vatika/duplex-enhanced.png" alt="Subas Vatika villa architectural illustration from the brochure" fill priority sizes="100vw" /><figcaption>Enhanced architectural illustration</figcaption></figure>
+        <figure className="hero-image"><Image src="/projects/vatika/duplex-enhanced.png" alt="Subas Vatika villa architectural illustration from the brochure" fill priority sizes="100vw" /><figcaption>Villa Illustration</figcaption></figure>
         <div className="hero-foot"><span>A new perspective on home.</span><a href="#projects" aria-label="Scroll to our projects"><Arrow down /></a></div>
       </section>
 
