@@ -82,3 +82,6 @@ User requested three distinct categories: Villa, Apartment and Commercial Buildi
 
 
 Apartment materials supplied 28 November 2026: four new front/perspective day/evening renders replace the older apartment gallery. Supplied HEIC typical floor plan converted losslessly to browser PNG without changing its drawing: upper 3 BHK with three bathrooms, lower 2 BHK with two bathrooms; common lift and staircase. Preserve supplied dimensions and orientation; do not infer total saleable/carpet area. Both supplied Gemini MP4 files visually inspected: they depict villas, so are included under Villa with native playback controls, no autoplay and no preloading. Apartment plans are now available; commercial plans remain unprovided.
+
+
+Editorial preference, 28 November 2026: omit terminal full stops from headings throughout the website; retain normal sentence punctuation in body copy. Apartment gallery order is daytime front, daytime perspective, evening front, evening perspective. Homepage Apartment filter uses the daytime front view.

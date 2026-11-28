@@ -62,7 +62,7 @@ export default function Homepage() {
   return <>
     <dialog ref={enquiryDialog} className="enquiry-dialog" aria-labelledby="popup-enquiry-title" onCancel={dismissEnquiry} onClick={event => { if(event.target === event.currentTarget) dismissEnquiry(); }}>
       <div className="enquiry-dialog-content"><button type="button" className="dialog-close" onClick={dismissEnquiry} aria-label="Close enquiry"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" stroke="currentColor" strokeWidth="1.5"/></svg></button>
-      <h2 id="popup-enquiry-title">Let’s find your next home.</h2><p className="dialog-intro">Explore our projects and download a brochure. Share your details below.</p><p className="preview-note">Our team will contact you about your selected project.</p>{enquiryForm}</div>
+      <h2 id="popup-enquiry-title">Let’s find your next home</h2><p className="dialog-intro">Explore our projects and download a brochure. Share your details below.</p><p className="preview-note">Our team will contact you about your selected project.</p>{enquiryForm}</div>
     </dialog>
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="site-header">
@@ -80,7 +80,7 @@ export default function Homepage() {
     <main id="main">
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <h1 id="hero-title">Subas Vatika.</h1>
+          <h1 id="hero-title">Subas Vatika</h1>
           <p className="hero-tagline">A new way to live in Berhampur.</p>
           <p className="location">Haridakhandi Chaka, Berhampur</p>
           <VatikaCategoryLinks /><div className="hero-actions"><Link className="button" href="/projects/subas-vatika">Explore Subas Vatika</Link><a className="text-link" href="#enquire">Enquire now <Arrow /></a></div>
@@ -90,10 +90,10 @@ export default function Homepage() {
       </section>
 
       <section id="projects" className="projects-section section-pad" aria-labelledby="projects-title">
-        <div className="section-heading"><h2 id="projects-title">Find your place.</h2><p>A space for every new beginning.</p></div>
+        <div className="section-heading"><h2 id="projects-title">Find your place</h2><p>A space for every new beginning.</p></div>
         <div className="project-toolbar"><div className="filters" aria-label="Filter projects">{["All projects", "Villa", "Apartment", "Commercial Building"].map(item => <button key={item} className={filter === item ? "active" : ""} aria-pressed={filter === item} onClick={() => { setFilter(item); }}>{item}</button>)}</div><span className="project-count" aria-live="polite">{visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}</span></div>
         <div className="project-grid">{visibleProjects.map(project => <article className={`project ${project.slug}`} key={project.name}>
-          <figure className="project-image"><Image src={project.slug === "subas-vatika" && filter === "Apartment" ? "/projects/vatika/apartments-front-night-v2.jpg" : project.slug === "subas-vatika" && filter === "Commercial Building" ? "/projects/vatika/site-overview-commercial.png" : project.image} alt={`${project.name}${filter !== "All projects" ? ` · ${filter}` : ""} architectural illustration`} fill sizes="(max-width: 650px) 90vw, (max-width: 1000px) 45vw, 30vw" /><figcaption>{project.status}</figcaption></figure>
+          <figure className="project-image"><Image src={project.slug === "subas-vatika" && filter === "Apartment" ? "/projects/vatika/apartments-front-day-v2.png" : project.slug === "subas-vatika" && filter === "Commercial Building" ? "/projects/vatika/site-overview-commercial.png" : project.image} alt={`${project.name}${filter !== "All projects" ? ` · ${filter}` : ""} architectural illustration`} fill sizes="(max-width: 650px) 90vw, (max-width: 1000px) 45vw, 30vw" /><figcaption>{project.status}</figcaption></figure>
           <div className="project-info"><p className="project-location">{project.location}{project.sample ? ` · ${project.type}` : ""}</p><h3>{project.name}</h3><p className="project-description">{project.description}</p>
             {project.slug === "subas-vatika" && <VatikaCategoryLinks />}
             <Link className="text-link" href={`/projects/${project.slug}${project.slug === "subas-vatika" && filter !== "All projects" ? `#${filter === "Commercial Building" ? "commercial" : filter.toLowerCase()}` : ""}`}>Explore project <Arrow /></Link>
@@ -103,24 +103,24 @@ export default function Homepage() {
       </section>
 
       <section className="life-section" aria-labelledby="life-title">
-        <div className="life-copy"><h2 id="life-title">More than an address.<br /><span>A feeling of home.</span></h2><p>Slow mornings. Familiar corners. Space to make memories.<br className="desktop-break" /> Imagine what your next chapter could look like.</p><a href="#projects" className="text-link">Discover the collection <Arrow /></a></div>
+        <div className="life-copy"><h2 id="life-title">More than an address<br /><span>A feeling of home</span></h2><p>Slow mornings. Familiar corners. Space to make memories.<br className="desktop-break" /> Imagine what your next chapter could look like.</p><a href="#projects" className="text-link">Discover the collection <Arrow /></a></div>
         <figure className="life-image"><Image src="/images/interior.webp" alt="Illustrative sunlit living room with natural materials and a balcony" fill sizes="100vw" /><figcaption>Representative interior</figcaption></figure>
       </section>
 
-      <section id="about" className="about-section section-pad" aria-labelledby="about-title"><h2 id="about-title">Real spaces.<br /><span>New possibilities.</span></h2><div><p className="about-intro">We are SUBAS Infra.</p><p>SUBAS Infra is a real estate company in Odisha. Explore Subas Vatika in Berhampur, with villas, 2 &amp; 3 BHK apartments and a commercial building, and Subas Classic in Chandrasekharpur, Bhubaneswar, where construction and possession are completed.</p><a className="text-link" href="#enquire">Let’s start a conversation <Arrow /></a></div></section>
+      <section id="about" className="about-section section-pad" aria-labelledby="about-title"><h2 id="about-title">Real spaces<br /><span>New possibilities</span></h2><div><p className="about-intro">We are SUBAS Infra.</p><p>SUBAS Infra is a real estate company in Odisha. Explore Subas Vatika in Berhampur, with villas, 2 &amp; 3 BHK apartments and a commercial building, and Subas Classic in Chandrasekharpur, Bhubaneswar, where construction is complete and possession has been handed over.</p><a className="text-link" href="#enquire">Let’s start a conversation <Arrow /></a></div></section>
 
       <section className="founder-section section-pad" aria-labelledby="founder-title">
-        <div><h2 id="founder-title">Meet our founder.</h2><p className="founder-name">Purnima Sahu</p><p className="founder-role">Founder · SUBAS Infra</p></div>
+        <div><h2 id="founder-title">Meet our founder</h2><p className="founder-name">Purnima Sahu</p><p className="founder-role">Founder · SUBAS Infra</p></div>
         <div className="founder-biography"><p>Purnima Sahu brings over 28 years of experience in the jewellery industry and a broad business perspective shaped by her work across hospitality, restaurants, handloom, handicrafts and real estate.</p><p>As the founder of SUBAS Infra, she brings this experience to a vision of thoughtfully developed places that enrich everyday life—bringing homes, hospitality and essential conveniences together.</p><p>The daughter of Padma Vibhushan awardee Shri Sudarshan Sahoo, she carries forward a family legacy of craftsmanship while building her own path in business and real estate.</p></div>
       </section>
 
       <section className="founder-section section-pad" aria-labelledby="architect-title">
-        <div><h2 id="architect-title">Meet our principal architect.</h2><p className="founder-name">Sonam Sahu</p><p className="founder-role">Principal Architect · SUBAS Infra</p></div>
-        <div className="founder-biography"><p>Sonam Sahu is the Principal Architect at SUBAS Infra, with specializations in urban architecture and interior design.</p><p>An alumna of CEPT University, Ahmedabad, she brings an international perspective shaped by exposure to architecture and design across Europe, particularly Germany.</p><p>Her work connects the wider urban setting with the details of interior spaces, bringing a considered approach to how places are designed and experienced.</p></div>
+        <div><h2 id="architect-title">Meet our principal architect</h2><p className="founder-name">Sonam Sahu</p><p className="founder-role">Principal Architect · SUBAS Infra</p></div>
+        <div className="founder-biography"><p>Sonam Sahu is the Principal Architect at SUBAS Infra, with specialisations in urban architecture and interior design.</p><p>An alumna of CEPT University, Ahmedabad, she brings an international perspective shaped by exposure to architecture and design across Europe, particularly Germany.</p><p>Her work connects the wider urban setting with the details of interior spaces, bringing a considered approach to how places are designed and experienced.</p></div>
       </section>
 
       <section id="enquire" className="enquiry-section section-pad" aria-labelledby="enquiry-title">
-        <div className="enquiry-copy"><h2 id="enquiry-title">Your next chapter.<br /><span>Let’s talk.</span></h2><p>Interested in a project? Tell us a little about what you’re looking for.</p><p className="preview-note">Share your details and our team will get in touch. You can also download your project brochure after submitting.</p><SocialContactLinks /></div>
+        <div className="enquiry-copy"><h2 id="enquiry-title">Your next chapter<br /><span>Let’s talk</span></h2><p>Interested in a project? Tell us a little about what you’re looking for.</p><p className="preview-note">Share your details and our team will get in touch. You can also download your project brochure after submitting.</p><SocialContactLinks /></div>
         {enquiryForm}
       </section>
     </main>
