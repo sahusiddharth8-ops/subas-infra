@@ -76,13 +76,13 @@ export default function Homepage() {
           <p className="location">Haridakhandi Chaka, Berhampur</p>
           <div className="hero-actions"><Link className="button" href="/projects/subas-vatika">Explore Subas Vatika</Link><a className="text-link" href="#enquire">Enquire now <Arrow /></a></div>
         </div>
-        <figure className="hero-image"><Image src="/projects/vatika/duplex-enhanced.png" alt="Subas Vatika duplex architectural illustration from the brochure" fill priority sizes="100vw" /><figcaption>Enhanced architectural illustration</figcaption></figure>
+        <figure className="hero-image"><Image src="/projects/vatika/duplex-enhanced.png" alt="Subas Vatika villa architectural illustration from the brochure" fill priority sizes="100vw" /><figcaption>Enhanced architectural illustration</figcaption></figure>
         <div className="hero-foot"><span>A new perspective on home.</span><a href="#projects" aria-label="Scroll to our projects"><Arrow down /></a></div>
       </section>
 
       <section id="projects" className="projects-section section-pad" aria-labelledby="projects-title">
         <div className="section-heading"><h2 id="projects-title">Find your place.</h2><p>A space for every new beginning.</p></div>
-        <div className="project-toolbar"><div className="filters" aria-label="Filter projects">{["All projects", "Duplexes", "Apartments"].map(item => <button key={item} className={filter === item ? "active" : ""} aria-pressed={filter === item} onClick={() => { setFilter(item); }}>{item}</button>)}</div><span className="project-count" aria-live="polite">{visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}</span></div>
+        <div className="project-toolbar"><div className="filters" aria-label="Filter projects">{["All projects", "Villas", "Apartments"].map(item => <button key={item} className={filter === item ? "active" : ""} aria-pressed={filter === item} onClick={() => { setFilter(item); }}>{item}</button>)}</div><span className="project-count" aria-live="polite">{visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}</span></div>
         <div className="project-grid">{visibleProjects.map(project => <article className={`project ${project.slug}`} key={project.name}>
           <figure className="project-image"><Image src={project.image} alt={`${project.name} architectural illustration`} fill sizes="(max-width: 650px) 90vw, (max-width: 1000px) 45vw, 30vw" /><figcaption>{project.status}</figcaption></figure>
           <div className="project-info"><p className="project-location">{project.location}{project.sample ? ` · ${project.type}` : ""}</p><h3>{project.name}</h3><p className="project-description">{project.description}</p>
@@ -97,7 +97,7 @@ export default function Homepage() {
         <figure className="life-image"><Image src="/images/interior.webp" alt="Illustrative sunlit living room with natural materials and a balcony" fill sizes="100vw" /><figcaption>Representative interior</figcaption></figure>
       </section>
 
-      <section id="about" className="about-section section-pad" aria-labelledby="about-title"><h2 id="about-title">Real spaces.<br /><span>New possibilities.</span></h2><div><p className="about-intro">We are SUBAS Infra.</p><p>SUBAS Infra is a real estate company in Odisha. Explore Subas Vatika in Berhampur, with duplexes and 2 &amp; 3 BHK apartments, and Subas Classic in Chandrasekharpur, Bhubaneswar, where construction and possession are completed.</p><a className="text-link" href="#enquire">Let’s start a conversation <Arrow /></a></div></section>
+      <section id="about" className="about-section section-pad" aria-labelledby="about-title"><h2 id="about-title">Real spaces.<br /><span>New possibilities.</span></h2><div><p className="about-intro">We are SUBAS Infra.</p><p>SUBAS Infra is a real estate company in Odisha. Explore Subas Vatika in Berhampur, with villas and 2 &amp; 3 BHK apartments, and Subas Classic in Chandrasekharpur, Bhubaneswar, where construction and possession are completed.</p><a className="text-link" href="#enquire">Let’s start a conversation <Arrow /></a></div></section>
 
       <section className="founder-section section-pad" aria-labelledby="founder-title">
         <div><h2 id="founder-title">Meet our founder.</h2><p className="founder-name">Purnima Sahu</p><p className="founder-role">Founder · SUBAS Infra</p></div>
